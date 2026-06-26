@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#5B2596">
+  <title>منصة مدرسي | الاستفهام التصديقي والتصوري</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="icon" type="image/png" href="./assets/images/madrasati-logo.png">
+  <script src="./assets/js/questions.js" defer></script>
+  <script src="./assets/js/app.js" defer></script>
+</head>
+<body>
+  <noscript>
+    <div class="noscript-message">يرجى تفعيل JavaScript لعمل التدريب وحفظ تقدمك.</div>
+  </noscript>
+
+  <div class="site-shell">
+    <main id="app" class="app-root">
+      <section id="home-view" class="view home-view" aria-labelledby="home-title">
+        <div class="home-card">
+          <img class="home-logo" src="./assets/images/madrasati-logo.png" alt="شعار منصة مدرسي">
+          <p class="eyebrow">منصة مدرسي</p>
+          <h1 id="home-title">الأسئلة الوزارية حول «الاستفهام التصديقي والتصوري»</h1>
+          <p id="question-total" class="question-total" aria-live="polite"></p>
+
+          <section class="how-it-works" aria-labelledby="how-title">
+            <h2 id="how-title">طريقة العمل</h2>
+            <ol>
+              <li>اكتب جوابك.</li>
+              <li>أظهر الجواب النموذجي.</li>
+              <li>قيّم جوابك يا بطل.</li>
+              <li>حدّد مستوى تمكنك.</li>
+            </ol>
+          </section>
+
+          <div class="home-actions">
+            <button id="start-training" class="button button-primary" type="button">ابدأ التدريب</button>
+            <button id="continue-training" class="button button-secondary" type="button" hidden>متابعة التدريب</button>
+            <button id="new-attempt" class="button button-quiet" type="button" hidden>بدء محاولة جديدة</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="training-view" class="view training-view" hidden aria-label="التدريب">
+        <header class="appbar">
+          <a class="brand" href="#" id="brand-home" aria-label="العودة إلى الصفحة الرئيسية">
+            <img src="./assets/images/madrasati-logo.png" alt="شعار منصة مدرسي">
+            <span class="brand-copy">
+              <strong>منصة مدرسي</strong>
+              <small>الاستفهام التصديقي والتصوري</small>
+            </span>
+          </a>
+          <div class="appbar-actions">
+            <button id="theme-toggle" class="icon-text-button" type="button"></button>
+            <button id="back-home" class="icon-text-button" type="button">العودة للرئيسية</button>
+          </div>
+        </header>
+
+        <div class="training-container">
+          <section class="progress-panel" aria-label="تقدم التدريب">
+            <div class="progress-copy">
+              <span id="progress-label">السؤال 1 من 1</span>
+              <span id="progress-detail" class="muted-text"></span>
+            </div>
+            <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+          </section>
+
+          <nav id="question-nav" class="question-nav" aria-label="التنقل بين الأسئلة"></nav>
+
+          <section id="questions-list" class="questions-list" aria-label="الأسئلة"></section>
+
+          <div class="training-actions">
+            <button id="previous-question" class="button button-secondary" type="button">السابق</button>
+            <button id="next-question" class="button button-secondary" type="button">التالي</button>
+            <button id="finish-training" class="button button-primary" type="button">إنهاء التدريب وعرض النتيجة</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="result-view" class="view result-view" hidden aria-labelledby="result-title">
+        <header class="appbar">
+          <a class="brand" href="#" id="result-brand-home" aria-label="العودة إلى الصفحة الرئيسية">
+            <img src="./assets/images/madrasati-logo.png" alt="شعار منصة مدرسي">
+            <span class="brand-copy">
+              <strong>منصة مدرسي</strong>
+              <small>الاستفهام التصديقي والتصوري</small>
+            </span>
+          </a>
+          <div class="appbar-actions">
+            <button id="result-theme-toggle" class="icon-text-button" type="button"></button>
+            <button id="result-home" class="icon-text-button" type="button">العودة للرئيسية</button>
+          </div>
+        </header>
+        <div class="result-container">
+          <section class="result-card">
+            <p class="eyebrow">نتيجة التقييم الذاتي</p>
+            <h1 id="result-title">ملخص التدريب</h1>
+            <div id="result-summary" class="result-summary"></div>
+          </section>
+
+          <section class="result-card mastery-card" aria-labelledby="mastery-summary-title">
+            <h2 id="mastery-summary-title">ملخص مستوى التمكن</h2>
+            <div id="mastery-summary" class="mastery-summary"></div>
+          </section>
+
+          <section class="result-card" aria-labelledby="unevaluated-title">
+            <h2 id="unevaluated-title">الأسئلة غير المقيمة</h2>
+            <div id="unevaluated-list" class="unevaluated-list"></div>
+          </section>
+
+          <div class="result-actions">
+            <button id="return-to-training" class="button button-primary" type="button">العودة إلى التدريب</button>
+            <button id="result-new-attempt" class="button button-quiet" type="button">بدء محاولة جديدة</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="confirmation-modal" class="modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="document">
+      <p class="eyebrow">تأكيد</p>
+      <h2 id="modal-title">بدء محاولة جديدة</h2>
+      <p>سيتم حذف إجاباتك وحالة ظهور الجواب النموذجي والتقييم الذاتي ومستوى التمكن لهذه المحاولة.</p>
+      <div class="modal-actions">
+        <button id="confirm-new-attempt" class="button button-primary" type="button">نعم، ابدأ محاولة جديدة</button>
+        <button id="cancel-new-attempt" class="button button-secondary" type="button">إلغاء</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
